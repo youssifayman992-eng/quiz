@@ -1368,20 +1368,25 @@ body {
 .qz-v-fab {
     position: fixed;
     left: 14px;
-    bottom: 16px;
+    bottom: 18px;
     z-index: 40;
-    width: 54px;
-    height: 54px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     border: 1px solid rgba(47, 75, 143, 0.28);
     background: linear-gradient(180deg, #FDFEFC, #EAF7EE);
     color: var(--qz-navy);
     font: inherit;
-    font-size: 20px;
+    font-size: 30px;
     font-weight: 700;
     letter-spacing: 0.02em;
-    box-shadow: 0 8px 20px rgba(23, 35, 60, 0.16);
+    box-shadow: 0 10px 24px rgba(23, 35, 60, 0.2);
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    touch-action: manipulation;
 }
 
 .qz-v-fab:focus-visible {
