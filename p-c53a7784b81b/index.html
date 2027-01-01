@@ -2379,5 +2379,21 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
+<script>
+(function(){
+  function add(){
+    if (document.getElementById('booklet-fab')) return;
+    var a = document.createElement('a');
+    a.id = 'booklet-fab';
+    a.href = 'reader.html';
+    a.setAttribute('dir','rtl');
+    a.textContent = '\uD83D\uDCD6 المذكرة الكاملة';
+    a.style.cssText = 'position:fixed;top:10px;left:10px;z-index:9999;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:14px;background:#FFFFFF;color:#2F4B8F;font-weight:800;font-size:.92rem;text-decoration:none;border:1px solid rgba(47,75,143,.22);box-shadow:0 8px 20px rgba(23,35,60,.14);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif';
+    document.body.appendChild(a);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  setTimeout(add, 1000); setTimeout(add, 2500);
+})();
+</script>
 </body>
 </html>

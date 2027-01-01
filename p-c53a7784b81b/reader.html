@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF7EE">
+<title>المذكرة الكاملة</title>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  :root{
+    --bg:#EAF7EE; --card:#FFFFFF; --ink:#17233C; --navy:#2F4B8F; --muted:#46567A;
+    --line:rgba(47,75,143,.18); --gold:#C8A24A; --gold-ink:#8A6A1F;
+    --shadow:0 10px 26px rgba(23,35,60,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{
+    background:
+      radial-gradient(46% 24% at 10% 4%, rgba(187,219,208,.45), transparent 72%),
+      radial-gradient(40% 20% at 96% 9%, rgba(247,229,205,.42), transparent 74%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans Arabic","IBM Plex Sans Arabic","Noto Kufi Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 96px}
+
+  /* ---------- subject list ---------- */
+  .head{display:flex;align-items:flex-start;gap:10px;margin:6px 2px 16px}
+  .head > div{flex:1;min-width:0}
+  .back{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    height:40px;padding:0 14px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card);color:var(--navy);font:inherit;font-weight:700;font-size:.95rem;
+    text-decoration:none;box-shadow:var(--shadow);
+  }
+  .title{font-size:1.45rem;font-weight:800;margin:0}
+  .sub{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+  .grid{display:grid;gap:12px}
+  @media(min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:right;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:16px 16px;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:inherit;
+  }
+  .card:active{transform:scale(.985)}
+  .dot{
+    flex:0 0 auto;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;
+    font-weight:800;font-size:1.05rem;color:#fff;background:var(--navy);
+  }
+  .card .name{display:block;font-weight:800;font-size:1.05rem}
+  .card .meta{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+
+  /* ---------- reader ---------- */
+  .rhead{
+    position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+    padding:10px 0 10px;margin-bottom:10px;
+    background:linear-gradient(to bottom, rgba(234,247,238,.97) 70%, rgba(234,247,238,0));
+  }
+  .rhead .title{font-size:1.05rem}
+  .count{
+    margin-inline-start:auto;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:6px 12px;font-weight:800;font-size:.9rem;color:var(--navy);
+    white-space:nowrap;
+  }
+  .stage{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow);padding:10px;min-height:60vh;
+    display:grid;place-items:center;
+  }
+  .stage img{display:block;width:100%;height:auto;border-radius:10px;cursor:zoom-in}
+  .stage.zoom{display:block;overflow:auto;max-height:calc(100vh - 190px)}
+  .stage.zoom img{width:230%;max-width:none;cursor:zoom-out}
+  .state{color:var(--muted);text-align:center;padding:40px 18px;font-size:.98rem;line-height:1.9}
+  .state b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:6px}
+  .spinner{
+    width:34px;height:34px;border-radius:50%;margin:0 auto 12px;
+    border:3px solid rgba(47,75,143,.18);border-top-color:var(--navy);
+    animation:sp .8s linear infinite;
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .retry{
+    margin-top:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);
+    font:inherit;font-weight:800;border-radius:12px;padding:9px 18px;cursor:pointer;
+  }
+  .nav{
+    position:fixed;inset-inline:0;bottom:0;z-index:6;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, rgba(234,247,238,.98) 60%, rgba(234,247,238,0));
+  }
+  .nav button{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-width:104px;height:50px;border-radius:16px;border:1px solid var(--line);
+    background:var(--card);color:var(--navy);font:inherit;font-weight:800;font-size:1rem;
+    box-shadow:var(--shadow);cursor:pointer;
+  }
+  .nav button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .nav button[disabled]{opacity:.4;box-shadow:none}
+  .jump{
+    height:50px;width:88px;border-radius:16px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font:inherit;font-weight:800;text-align:center;
+    box-shadow:var(--shadow);
+  }
+  .hint{color:var(--muted);font-size:.8rem;text-align:center;margin:10px 0 0}
+  .bar{height:4px;border-radius:99px;background:rgba(47,75,143,.14);overflow:hidden;margin:12px 2px 0}
+  .bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+  var SUBJECTS = [
+    {id:"ar",   name:"اللغة العربية",            pages:243, color:"#2F4B8F", letter:"ع"},
+    {id:"math", name:"الرياضيات",                pages:318, color:"#4C8B5A", letter:"ر"},
+    {id:"phil", name:"الفلسفة",                  pages:59,  color:"#8C74D8", letter:"ف"},
+    {id:"sci",  name:"العلوم المتكاملة",          pages:63,  color:"#1F7A4D", letter:"س"},
+    {id:"hist", name:"التاريخ",                  pages:115, color:"#B3261E", letter:"ت"},
+    {id:"rel",  name:"التربية الدينية الإسلامية", pages:30,  color:"#0E7C86", letter:"د"},
+    {id:"eng",  name:"English",                  pages:144, color:"#C8A24A", letter:"E"}
+  ];
+  var app = document.getElementById("app");
+  var params = new URLSearchParams(location.search);
+  var subjId = params.get("s");
+  var byId = {};
+  SUBJECTS.forEach(function(s){ byId[s.id] = s; });
+
+  function pad(n){ return String(n).padStart(3,"0"); }
+  function key(s){ return "booklet.page." + s; }
+  function lastPage(s){
+    var v = parseInt(localStorage.getItem(key(s)) || "1", 10);
+    return (isNaN(v) || v < 1) ? 1 : v;
+  }
+  function setLast(s, p){ try{ localStorage.setItem(key(s), String(p)); }catch(e){} }
+
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+
+  /* ---------------- subject picker ---------------- */
+  function renderList(){
+    var html = '' +
+      '<div class="head">' +
+        '<a class="back" href="index.html">‹ التطبيق</a>' +
+        '<div><h1 class="title">المذكرة الكاملة</h1>' +
+        '<p class="sub">ملزمة كل مادة كاملة زي ما هي، صفحة صفحة</p></div>' +
+      '</div><div class="grid">';
+    SUBJECTS.forEach(function(s){
+      var p = lastPage(s.id);
+      var cont = p > 1 ? (' · كملت لحد صفحة ' + p) : '';
+      html += '<button class="card" data-s="' + s.id + '">' +
+                '<span class="dot" style="background:' + s.color + '">' + esc(s.letter) + '</span>' +
+                '<span><span class="name">' + esc(s.name) + '</span>' +
+                '<span class="meta">' + s.pages + ' صفحة' + cont + '</span></span>' +
+              '</button>';
+    });
+    html += '</div><p class="hint">الصفحات بتتحمّل أول ما تفتحها وتفضل محفوظة على جهازك.</p>';
+    app.innerHTML = html;
+    Array.prototype.forEach.call(app.querySelectorAll(".card"), function(b){
+      b.addEventListener("click", function(){ location.search = "?s=" + b.dataset.s; });
+    });
+  }
+
+  /* ---------------- reader ---------------- */
+  var cur = 1, busy = false;
+
+  function renderReader(){
+    var s = byId[subjId];
+    cur = Math.min(Math.max(lastPage(s.id), 1), s.pages);
+    app.innerHTML = '' +
+      '<div class="rhead">' +
+        '<a class="back" href="reader.html">›</a>' +
+        '<div><h1 class="title">' + esc(s.name) + '</h1></div>' +
+        '<span class="count" id="count"></span>' +
+      '</div>' +
+      '<div class="stage" id="stage"></div>' +
+      '<div class="bar"><i id="prog"></i></div>' +
+      '<p class="hint">دوس على الصفحة عشان تكبّرها</p>' +
+      '<div class="nav">' +
+        '<button id="prev">› السابقة</button>' +
+        '<input class="jump" id="jump" type="number" min="1" max="' + s.pages + '" inputmode="numeric" aria-label="رقم الصفحة">' +
+        '<button id="next" class="primary">التالية ‹</button>' +
+      '</div>';
+    document.getElementById("prev").addEventListener("click", function(){ go(cur - 1); });
+    document.getElementById("next").addEventListener("click", function(){ go(cur + 1); });
+    var j = document.getElementById("jump");
+    j.addEventListener("change", function(){
+      var v = parseInt(j.value, 10);
+      if (!isNaN(v)) go(v);
+    });
+    // swipe: in RTL, swipe right = next page
+    var x0 = null, y0 = null;
+    var stage = document.getElementById("stage");
+    stage.addEventListener("touchstart", function(e){
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, {passive:true});
+    stage.addEventListener("touchend", function(e){
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      var dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        go(dx > 0 ? cur + 1 : cur - 1);
+      }
+      x0 = y0 = null;
+    }, {passive:true});
+    document.addEventListener("keydown", function(e){
+      if (e.key === "ArrowLeft") go(cur + 1);
+      if (e.key === "ArrowRight") go(cur - 1);
+    });
+    show(cur);
+  }
+
+  function chrome(){
+    var s = byId[subjId];
+    document.getElementById("count").textContent = cur + " / " + s.pages;
+    document.getElementById("prog").style.width = (100 * cur / s.pages) + "%";
+    var j = document.getElementById("jump");
+    if (document.activeElement !== j) j.value = cur;
+    document.getElementById("prev").disabled = cur <= 1;
+    document.getElementById("next").disabled = cur >= s.pages;
+  }
+
+  function srcFor(n){ return "booklets/" + subjId + "/" + pad(n) + ".webp"; }
+
+  function show(n){
+    var s = byId[subjId];
+    cur = Math.min(Math.max(n, 1), s.pages);
+    setLast(s.id, cur);
+    chrome();
+    var stage = document.getElementById("stage");
+    stage.innerHTML = '<div class="state"><div class="spinner"></div>بنجهّز الصفحة…</div>';
+    var img = new Image();
+    img.decoding = "async";
+    img.alt = "صفحة " + cur;
+    img.onload = function(){
+      stage.innerHTML = "";
+      stage.appendChild(img);
+      img.addEventListener("click", function(){
+        stage.classList.toggle("zoom");
+      });
+      preload(cur + 1);
+    };
+    img.onerror = function(){
+      stage.innerHTML = '<div class="state"><b>الصفحة مش متحمّلة</b>' +
+        'يمكن النت قطع، أو الصفحة دي لسه ما اتفتحتش قبل كده.<br>' +
+        '<button class="retry" id="retry">جرّب تاني</button></div>';
+      var r = document.getElementById("retry");
+      if (r) r.addEventListener("click", function(){ show(cur); });
+    };
+    img.src = srcFor(cur);
+  }
+
+  function preload(n){
+    var s = byId[subjId];
+    if (n < 1 || n > s.pages) return;
+    var i = new Image();
+    i.src = srcFor(n);
+  }
+
+  function go(n){
+    var s = byId[subjId];
+    if (n < 1 || n > s.pages) return;
+    show(n);
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  if (subjId && byId[subjId]) renderReader(); else renderList();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
