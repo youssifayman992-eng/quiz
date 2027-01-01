@@ -54,6 +54,12 @@ body {
     z-index: -1;
 }
 
+.qz-shell {
+    /* The home backdrop is a wide decorative slab that sits past the viewport
+       edges; clip it here so the page never scrolls sideways on a phone. */
+    overflow-x: clip;
+}
+
 .qz-shell *,
 .qz-shell *::before,
 .qz-shell *::after {
